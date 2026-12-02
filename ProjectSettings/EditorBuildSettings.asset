@@ -4,5 +4,22 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
-  m_configObjects: {}
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: d205850063b927541bc022322e55f7a3
+  - enabled: 1
+    path: Assets/Scenes/Gameplay.unity
+    guid: 3a2a3e16c25e2234286a7028003de54e
+  - enabled: 1
+    path: Assets/Scenes/Results.unity
+    guid: 6bc4a5aa0105cc54881c8ba6aede3ea0
+  - enabled: 1
+    path: Assets/Scenes/NetworkDemo.unity
+    guid: 877373debac12cf4099ec36493833a5e
+  - enabled: 1
+    path: Assets/Scenes/XRDemo.unity
+    guid: 97ba5920312bdbf4e9a2df07a7d4ef25
+  m_configObjects:
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 2048a51fd840b4b41837ae8a6bb7c04e, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 73e3aec5274d5d542a7a7f3e822aa126, type: 2}
