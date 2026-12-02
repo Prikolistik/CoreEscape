@@ -47,6 +47,6 @@ JSON-пакет содержит идентификатор A/B, идентиф�
 
 **Tools → CORE ESCAPE → Generate Project** пересоздаёт штатные ресурсы после подтверждения. Сохранённые сцены и префабы готовы к редактированию через Hierarchy, Inspector и Prefab Mode. Для продуктивной работы открывайте существующие сцены. **Validate Scene Assets** проверяет скрипты и сериализованные ссылки.
 
-Чтобы при запуске редактора из PowerShell размещать временные файлы и кэш UPM на D, задайте `TEMP`, `TMP` и `UPM_CACHE_ROOT` на существующие пути в `D:\CoreEscape\.unity-local`. Каталоги `Library`, `Temp`, `Logs` и `Builds` находятся в папке проекта.
+Для пакетных запусков редактора из PowerShell временные файлы и кэш UPM можно направить в `D:\CoreEscape\.unity-local` через `TEMP`, `TMP` и `UPM_CACHE_ROOT`. Для оконного запуска редактора из PowerShell используйте путь без каталога с начальной точкой, например `D:\CoreEscape\Logs\UnityLocal`. Каталоги `Library`, `Temp`, `Logs` и `Builds` находятся в папке проекта.
 
-Подготовка к защите — [STUDY.md](STUDY.md). Сверка с работами преподавателя — [REQUIREMENTS.md](REQUIREMENTS.md). Фактический результат проверок — [PROGRESS.md](PROGRESS.md).
+Пошаговая работа с Unity и сценарий демонстрации — [GUIDE.md](GUIDE.md). Теория и вопросы для защиты — [STUDY.md](STUDY.md). Сверка с работами преподавателя — [REQUIREMENTS.md](REQUIREMENTS.md). Результаты проверок — [PROGRESS.md](PROGRESS.md).

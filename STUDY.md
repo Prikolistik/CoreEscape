@@ -64,7 +64,7 @@
 | `Network/NetworkDemo.cs` | Кнопки A, B и Stop, движение локального робота, счётчики и обновление Transform удалённого. |
 | `XR/XRDemo.cs` | Включает симулятор или OpenXR, принимает `selectEntered` сокета и подтверждает установку нужного кристалла. |
 
-В `Assets/Editor` четыре части `ProjectGenerator` описывают создание игровых ресурсов, UI, сети и XR, а `ProjectBuild` задаёт отдельные сборки. Игровые сцены работают из сохранённых ресурсов. Автоматическая проверка сцены находится в `Assets/Editor/ProjectChecks.cs`, сценарии Play Mode — в `Assets/Tests/ProjectPlayChecks.cs`.
+В `Assets/Editor` пять частей `ProjectGenerator` описывают создание игровых ресурсов, разметки и деталей робота, UI, сети и XR. `ProjectBuild` задаёт отдельные сборки. Игровые сцены работают из сохранённых ресурсов. Автоматическая проверка сцены находится в `Assets/Editor/ProjectChecks.cs`, сценарии Play Mode — в `Assets/Tests/ProjectPlayChecks.cs`.
 
 ## Как проходит попытка
 
