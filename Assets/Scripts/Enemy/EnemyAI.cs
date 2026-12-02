@@ -9,9 +9,9 @@ namespace CoreEscape
         [SerializeField] private Health player;
         [SerializeField] private Transform[] patrolPoints;
         [SerializeField] private LayerMask sightObstacles;
-        [SerializeField, Min(1)] private float detectionRadius = 10f;
+        [SerializeField, Min(1)] private float detectionRadius = 14f;
         [SerializeField, Min(0.1f)] private float attackRadius = 1.65f;
-        [SerializeField, Min(1)] private int damage = 10;
+        [SerializeField, Min(1)] private int damage = 50;
         [SerializeField, Min(0.1f)] private float attackInterval = 1f;
         private NavMeshAgent agent;
         private int patrolIndex;

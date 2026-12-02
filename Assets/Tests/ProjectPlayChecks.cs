@@ -116,7 +116,12 @@ namespace CoreEscape
             yield return new WaitForSeconds(0.75f);
             Require(enemy.hasPath && Vector3.Distance(robotStart, enemy.transform.position) > 0.08f, "robot patrols");
             Require(Quaternion.Angle(spinBefore, crystals[0].transform.rotation) > 20f, "crystal rotates procedurally");
-            Capture("gameplay");
+            Capture("gameplay-polished");
+            CaptureView("laboratory-exit", new Vector3(0, 1.65f, 7.6f), Quaternion.Euler(4.5f, 0, 0));
+            CaptureView("laboratory-workbench", new Vector3(-10.4f, 1.58f, -1.3f), Quaternion.Euler(10f, 0, 0));
+            var markings = Find("Laboratory/IndustrialMarkings");
+            Require(markings.transform.Find("ExitThreshold").GetComponent<MeshRenderer>().sharedMaterials.Length == 2 &&
+                markings.GetComponentsInChildren<Collider>().Length == 0, "hazard stripes do not add physical obstacles");
 
             Keys(Key.Escape);
             yield return new WaitForSecondsRealtime(0.1f);
@@ -141,6 +146,7 @@ namespace CoreEscape
             Require(player.rotation.eulerAngles.y > 6f && player.transform.Find("Main Camera").localEulerAngles.x > 3f,
                 "mouse input turns player yaw and camera pitch");
 
+            enemy.gameObject.SetActive(false);
             Relocate(player, new Vector3(0, 0.02f, 14.2f));
             yield return new WaitForSeconds(0.15f);
             Require(SceneManager.GetActiveScene().name == "Gameplay" && !door.IsOpen, "closed exit rejects player");
@@ -172,18 +178,39 @@ namespace CoreEscape
             health = player.GetComponent<Health>();
             enemy = Find("Enemy").GetComponent<NavMeshAgent>();
             Require(!GameSession.HasResult && health.Current == 100, "retry clears the previous result");
+            Require(Mathf.Approximately(enemy.speed, 4.65f) && Mathf.Approximately(player.GetComponent<PlayerController>().Speed, 5f),
+                "guard speed is 4.65 m/s compared with the player's 5 m/s");
+            Require(enemy.Warp(new Vector3(0, 0, -7.8f)), "guard can enter the central aisle");
+            enemy.ResetPath();
+            Relocate(player, new Vector3(0, 0.02f, 4.2f));
+            yield return new WaitForSeconds(0.18f);
+            Require(Vector3.Distance(enemy.transform.position, player.position) > 10f &&
+                Vector3.Distance(enemy.destination, player.position) < 0.15f, "guard detects a clear target beyond the previous 10 m range");
+            yield return new WaitForSeconds(0.4f);
+            float playerZ = player.position.z;
+            float guardZ = enemy.transform.position.z;
+            Keys(Key.W);
+            yield return new WaitForSeconds(0.87f);
+            float playerTravel = player.position.z - playerZ;
+            float guardTravel = enemy.transform.position.z - guardZ;
+            Require(playerTravel > 3.5f && guardTravel > playerTravel * 0.85f && guardTravel < playerTravel && health.Current == 100,
+                $"guard nearly matches the player's straight-line pace ({guardTravel / playerTravel:P0}) without catching up");
+            Keys();
+
+            enemy.Warp(new Vector3(0, 0, 1.45f));
+            enemy.transform.rotation = Quaternion.Euler(0, 188, 0);
+            CaptureView("laboratory-guard", new Vector3(0.6f, 1.38f, -0.75f), Quaternion.Euler(16f, -15f, 0));
             Require(enemy.Warp(new Vector3(-5.7f, 0, -3.63f)), "guard can navigate to the west divider");
             Relocate(player, new Vector3(-5.7f, 0.02f, -5.02f));
             yield return new WaitForSeconds(0.3f);
             Require(health.Current == 100, "wall blocks contact damage");
             Relocate(player, enemy.transform.position + Vector3.right * 1.22f);
-            yield return new WaitForSeconds(0.4f);
-            Require(health.Current == 90 && Find("Canvas/HUD/Health").GetComponent<Text>().text.Contains("90 / 100"),
-                "robot does 10 HP of contact damage and refreshes HUD");
-            health.TakeDamage(90);
-            yield return new WaitForSeconds(0.25f);
+            yield return new WaitForSeconds(0.42f);
+            Require(health.Current == 50 && Find("Canvas/HUD/Health").GetComponent<Text>().text.Contains("50 / 100"),
+                "one hit removes exactly 50 HP and refreshes HUD");
+            yield return new WaitForSeconds(0.88f);
             Require(GameSession.HasResult && !GameSession.Won && GameSession.Health == 0 &&
-                SceneManager.GetActiveScene().name == "Results", "zero health triggers defeat");
+                SceneManager.GetActiveScene().name == "Results", "a second guard hit ends the attempt");
             Capture("defeat");
 
             SceneFlow.Load("NetworkDemo");
@@ -305,6 +332,22 @@ namespace CoreEscape
         {
             byte[] data = Encoding.UTF8.GetBytes(message);
             socket.Send(data, data.Length);
+        }
+
+        private static void CaptureView(string name, Vector3 position, Quaternion rotation)
+        {
+            Transform camera = Camera.main.transform;
+            Vector3 oldPosition = camera.position;
+            Quaternion oldRotation = camera.rotation;
+            try
+            {
+                camera.SetPositionAndRotation(position, rotation);
+                Capture(name);
+            }
+            finally
+            {
+                camera.SetPositionAndRotation(oldPosition, oldRotation);
+            }
         }
 
         private static void Capture(string name, int width = 1280, int height = 720)

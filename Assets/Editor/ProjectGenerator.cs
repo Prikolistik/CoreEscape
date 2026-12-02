@@ -233,8 +233,9 @@ namespace CoreEscape
             agent.angularSpeed = 360f;
             agent.enabled = false;
             var brain = enemy.AddComponent<EnemyAI>();
-            Float(brain, "speed", 3f);
             Integer(brain, "sightObstacles", 1);
+            TuneEnemy(brain);
+            DetailEnemy(enemy.transform);
             var motor = Source(enemy, Clip("Robot"), true, true);
             motor.volume = 0.55f;
             motor.maxDistance = 9f;
@@ -326,9 +327,6 @@ namespace CoreEscape
                 Block("FloorSeam", root, new Vector3(x, 0.002f, 0), new Vector3(0.027f, 0.004f, 24.7f), metal, false);
                 Block("SouthLamp", root, new Vector3(x, 2.65f, -12.3f), new Vector3(2.6f, 0.07f, 0.1f), lightStrip, false);
                 Block("NorthLamp", root, new Vector3(x, 2.65f, 12.3f), new Vector3(2.6f, 0.07f, 0.1f), lightStrip, false);
-                for (int stripe = 0; stripe < 3; stripe++)
-                    Block("RouteStripe", root, new Vector3(-1.07f + stripe * 1.07f, 0.014f, x),
-                        new Vector3(0.52f, 0.018f, 0.12f), trim, false);
             }
             Crate(root, -9.1f, -10.2f);
             Crate(root, 9.5f, -7.4f);
@@ -336,9 +334,10 @@ namespace CoreEscape
             Crate(root, -9.9f, 8f);
             Workbench(root, -10.4f, 2.3f);
             Workbench(root, 9.7f, -2.2f);
-            WallSign(root, "ВЫХОД", new Vector3(0, 3.95f, 12.25f), 1.7f, 0.32f);
-            WallSign(root, "ЛАБОРАТОРИЯ  01", new Vector3(-7.3f, 2.08f, -4.65f), 2.9f, 0.32f);
+            WallSign(root, "ВЫХОД", new Vector3(0, 3.5f, 12.095f), 1.7f, 0.32f);
+            WallSign(root, "ЛАБОРАТОРИЯ  01", new Vector3(-4.65f, 2.08f, -4.65f), 2.9f, 0.32f);
             WallSign(root, "СЕКТОР  02", new Vector3(7.5f, 2.08f, 1.75f), 2.1f, 0.32f);
+            MarkLaboratory(root);
 
             var surface = lab.AddComponent<NavMeshSurface>();
             surface.collectObjects = CollectObjects.Children;
