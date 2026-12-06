@@ -123,7 +123,8 @@ namespace CoreEscape
             Set(demo, "message", statusText);
             Set(demo, "simulatorHint", shortcut);
             Set(demo, "simulator", simulator);
-            SaveScene("XRDemo");
+            ConfigureXrWorkstations(room, originObject, manager);
+            SaveScene("VR_01");
         }
 
         private static void MakeHand(Transform parent, InputActionAsset controls, XRInteractionManager manager,

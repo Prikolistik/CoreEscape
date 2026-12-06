@@ -60,7 +60,7 @@ namespace CoreEscape
             PlayerSettings.defaultScreenWidth = 1280;
             PlayerSettings.defaultScreenHeight = 720;
             EditorBuildSettings.scenes = Array.ConvertAll(
-                new[] { "MainMenu", "Gameplay", "Results", "NetworkDemo", "XRDemo" },
+                new[] { "MainMenu", "Gameplay", "Results", "Multiplayer_01", "VR_01" },
                 name => new EditorBuildSettingsScene(Scenes + name + ".unity", true));
         }
 
@@ -176,20 +176,10 @@ namespace CoreEscape
         {
             NewScene();
             GameObject player = Node("Player");
-            player.layer = ActorLayer;
-            var body = player.AddComponent<Rigidbody>();
-            body.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
-            body.interpolation = RigidbodyInterpolation.Interpolate;
-            body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
-            var capsule = player.AddComponent<CapsuleCollider>();
-            capsule.center = Vector3.up * 0.9f;
-            capsule.height = 1.8f;
-            capsule.radius = 0.34f;
-            Camera eyes = CameraAt(player.transform, new Vector3(0, 1.61f, 0), Quaternion.identity);
             var health = player.AddComponent<Health>();
             Set(health, "feedback", Source(player, null));
             Set(health, "hurtSound", Clip("Hurt"));
-            Set(player.AddComponent<PlayerController>(), "eyes", eyes.transform);
+            ConfigurePlayerPrefab(player);
             SavePrefab(player);
 
             GameObject effect = Node("CollectEffect");
@@ -239,6 +229,7 @@ namespace CoreEscape
             var motor = Source(enemy, Clip("Robot"), true, true);
             motor.volume = 0.55f;
             motor.maxDistance = 9f;
+            ConfigureEnemyPresentation(enemy);
             SavePrefab(enemy);
 
             var gate = Node("Door");
@@ -255,7 +246,6 @@ namespace CoreEscape
             SavePrefab(gate);
 
             SavePrefab(Block("Wall", null, Vector3.zero, Vector3.one, wall));
-            SavePrefab(Robot("RemotePlayer", crystal));
             MakeXrPrefab();
         }
 
@@ -342,8 +332,7 @@ namespace CoreEscape
             var surface = lab.AddComponent<NavMeshSurface>();
             surface.collectObjects = CollectObjects.Children;
             surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
-            surface.BuildNavMesh();
-            surface.navMeshData = Asset(surface.navMeshData, "Assets/Models/LaboratoryNavMesh.asset");
+            ConfigureLabPhysics(lab, surface);
 
             var person = Instance("Player", new Vector3(0, 0.02f, -10)).GetComponent<Health>();
             var bot = Instance("Enemy", new Vector3(7.8f, 0.02f, 5.2f)).GetComponent<EnemyAI>();

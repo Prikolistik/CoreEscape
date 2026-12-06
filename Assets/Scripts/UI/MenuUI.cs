@@ -13,11 +13,6 @@ namespace CoreEscape
 
         private void Start()
         {
-            if (resultTitle == null && NetworkLaunch.Role != null)
-            {
-                Network();
-                return;
-            }
             if (volume != null)
                 volume.SetValueWithoutNotify(AudioListener.volume);
             if (resultTitle == null)
@@ -38,7 +33,7 @@ namespace CoreEscape
         }
 
         public void Play() => SceneFlow.Load("Gameplay");
-        public void Network() => SceneFlow.Load("NetworkDemo");
+        public void Network() => SceneFlow.Load("Multiplayer_01");
         public void MainMenu() => SceneFlow.Load("MainMenu");
         public void ShowSettings() => settings.SetActive(!settings.activeSelf);
         public void ShowXrInfo() => xrInfo.SetActive(!xrInfo.activeSelf);

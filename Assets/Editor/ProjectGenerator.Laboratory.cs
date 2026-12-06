@@ -9,7 +9,7 @@ namespace CoreEscape
     {
         private static void TuneEnemy(EnemyAI brain)
         {
-            const float guardSpeed = 4.65f;
+            const float guardSpeed = 3f;
             Float(brain, "speed", guardSpeed);
             Float(brain, "detectionRadius", 14f);
             Integer(brain, "damage", 50);

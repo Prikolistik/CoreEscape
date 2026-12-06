@@ -582,7 +582,7 @@ Transform:
   - {fileID: 842370959826905067}
   - {fileID: 3939974931672611082}
   - {fileID: 7372778394548480121}
-  m_Father: {fileID: 6152836269135935077}
+  m_Father: {fileID: 4125343003011993974}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4018109949627868925
 GameObject:
@@ -705,7 +705,7 @@ Transform:
   m_LocalScale: {x: 0.79, y: 0.14, z: 0.77}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6152836269135935077}
+  m_Father: {fileID: 4125343003011993974}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &6592093278582476706
 MeshFilter:
@@ -854,6 +854,66 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &4327478671530505231
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4125343003011993974}
+  - component: {fileID: 6015550564370504559}
+  m_Layer: 0
+  m_Name: Visual
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4125343003011993974
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4327478671530505231}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4224385756390182658}
+  - {fileID: 3650119329254695921}
+  - {fileID: 662735844600352821}
+  - {fileID: 2448289393950522969}
+  - {fileID: 6717096165592422783}
+  - {fileID: 6406148493974006175}
+  m_Father: {fileID: 6152836269135935077}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &6015550564370504559
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4327478671530505231}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: d9b784a62ebf9a847ba033fb49207d44, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &4606351126379737370
 GameObject:
   m_ObjectHideFlags: 0
@@ -975,7 +1035,7 @@ Transform:
   m_LocalScale: {x: 0.65, y: 0.44, z: 0.58}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6152836269135935077}
+  m_Father: {fileID: 4125343003011993974}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &4392207172457796462
 MeshFilter:
@@ -1047,6 +1107,7 @@ GameObject:
   - component: {fileID: 6830531600010585710}
   - component: {fileID: 3834519337383674958}
   - component: {fileID: 7223753107956966034}
+  - component: {fileID: 2491965953027789647}
   m_Layer: 8
   m_Name: Enemy
   m_TagString: Untagged
@@ -1067,12 +1128,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4224385756390182658}
-  - {fileID: 3650119329254695921}
-  - {fileID: 662735844600352821}
-  - {fileID: 2448289393950522969}
-  - {fileID: 6717096165592422783}
-  - {fileID: 6406148493974006175}
+  - {fileID: 4125343003011993974}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &3107053615089004860
@@ -1108,7 +1164,7 @@ NavMeshAgent:
   m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.37
-  m_Speed: 4.65
+  m_Speed: 3
   m_Acceleration: 12
   avoidancePriority: 50
   m_AngularSpeed: 360
@@ -1132,7 +1188,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7faeef725880e34418f6692012076541, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoreEscape.EnemyAI
-  speed: 4.65
+  speed: 3
   player: {fileID: 0}
   patrolPoints: []
   sightObstacles:
@@ -1142,6 +1198,9 @@ MonoBehaviour:
   attackRadius: 1.65
   damage: 50
   attackInterval: 1
+  runSpeed: 6
+  visualAnimator: {fileID: 6015550564370504559}
+  motorFilter: {fileID: 2491965953027789647}
 --- !u!82 &7223753107956966034
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1230,6 +1289,31 @@ AudioSource:
     - serializedVersion: 3
       time: 0
       value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!169 &2491965953027789647
+AudioLowPassFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5244067090609281299}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_LowpassResonanceQ: 1
+  lowpassLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.08140064
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -1360,7 +1444,7 @@ Transform:
   m_LocalScale: {x: 0.51, y: 0.28, z: 0.41}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6152836269135935077}
+  m_Father: {fileID: 4125343003011993974}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &808676100266191140
 MeshFilter:
@@ -1630,7 +1714,7 @@ Transform:
   m_LocalScale: {x: 0.38, y: 0.065, z: 0.023}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6152836269135935077}
+  m_Father: {fileID: 4125343003011993974}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7207570282688665622
 MeshFilter:
@@ -1810,7 +1894,7 @@ Transform:
   m_LocalScale: {x: 0.2, y: 0.09, z: 0.03}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6152836269135935077}
+  m_Father: {fileID: 4125343003011993974}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &4441910522888250112
 MeshFilter:

@@ -8,8 +8,8 @@ namespace CoreEscape
 {
     public static class ProjectChecks
     {
-        private static readonly string[] Scenes = { "MainMenu", "Gameplay", "Results", "NetworkDemo", "XRDemo" };
-        private static readonly string[] Prefabs = { "Player", "Crystal", "Enemy", "Door", "Wall", "CollectEffect", "RemotePlayer", "XRCrystal" };
+        private static readonly string[] Scenes = { "MainMenu", "Gameplay", "Results", "Multiplayer_01", "VR_01" };
+        private static readonly string[] Prefabs = { "Player", "Crystal", "Enemy", "Door", "Wall", "CollectEffect", "NetworkPlayer", "XRCrystal", "XRTestCube" };
 
         [MenuItem("Tools/CORE ESCAPE/Validate Scene Assets")]
         public static void ValidateAssets()
@@ -32,7 +32,7 @@ namespace CoreEscape
             }
             if (!string.IsNullOrEmpty(original))
                 EditorSceneManager.OpenScene(original);
-            Debug.Log("CORE ESCAPE CHECK: 5 scenes and 8 prefabs contain no missing scripts or broken references.");
+            Debug.Log("CORE ESCAPE CHECK: 5 scenes and 9 prefabs contain no missing scripts or broken references.");
         }
 
         public static void Play()
