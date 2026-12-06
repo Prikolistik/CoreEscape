@@ -10,7 +10,7 @@
 
 1. Откройте Проводник и введите в адресную строку `D:\CoreEscape\Builds\Desktop`.
 2. Дважды нажмите `CoreEscape.exe`. Оставляйте его рядом с папкой `CoreEscape_Data` и остальными файлами сборки.
-3. В меню **CORE ESCAPE** нажмите **Играть**. Двигайтесь **WASD**, осматривайтесь мышью. Кристаллы собираются касанием. На экране видно здоровье, счётчик и цель.
+3. В меню **CORE ESCAPE** нажмите **Играть**. Двигайтесь **WASD**, осматривайтесь мышью. Space включает прыжок, Left Shift — бег, T переключает вид. Кристаллы собираются касанием. На экране видно здоровье, счётчик и цель.
 4. Соберите пять кристаллов, подождите, пока дверь поднимется, и зайдите в шлюз. Робот отнимает 50 HP за удар. При нулевом здоровье появляется экран поражения.
 5. **Esc** открывает паузу. Оттуда можно продолжить или вернуться в главное меню. Чтобы закрыть приложение, выберите **Выход** в главном меню.
 
@@ -30,23 +30,18 @@
 
 ### Сетевая демонстрация
 
-1. Дважды запустите `D:\CoreEscape\Builds\Desktop\CoreEscape.exe`. В обоих окнах нажмите **Сетевая демонстрация**. Альтернатива — одно окно EXE и Play Mode со сценой `D:\CoreEscape\Assets\Scenes\NetworkDemo.unity`.
-2. Оставьте **127.0.0.1** в обоих окнах. В первом нажмите **A · 7777**, во втором — **B · 7778**.
-3. Дождитесь строки **Пакеты поступают**. Сфокусируйте первое окно и двигайтесь **WASD**. Во втором окне меняются положение удалённого робота, координаты и счётчик. Переключиться между приложениями можно через **Alt+Tab**.
-4. Нажмите **Остановить** в окне B. Примерно через 2,5 секунды окно A покажет **Тайм-аут**. Снова включите B и дождитесь возобновления обмена. Порядок показа объектов и кода указан в [разделе 7](#7-системы-которые-можно-показать).
+1. Откройте две копии `D:\CoreEscape\Builds\Desktop\CoreEscape.exe`. В каждом окне нажмите **Сетевая демонстрация**.
+2. В первом окне нажмите **Host (Server + Client)**. Во втором оставьте адрес `127.0.0.1` и порт `7777`, затем нажмите **Client**.
+3. Проверьте появление двух роботов. Двигайтесь WASD, бегите с Left Shift, прыгайте через Space. Alt+Tab переключает окна. Esc освобождает курсор, правая кнопка возвращает управление.
+4. В редакторе откройте `Multiplayer_01`, выберите **NetworkManager** и проверьте назначение транспорта и префаба по таблице ниже.
 
 ### XR без VR-шлема
 
-1. В Unity откройте `D:\CoreEscape\Assets\Scenes\XRDemo.unity`. Нажмите **Play**, затем щёлкните по вкладке **Game**. XR Device Simulator в редакторе включается автоматически.
-2. Для отдельной сборки откройте PowerShell и выполните команду ниже.
-
-   ```powershell
-   & 'D:\CoreEscape\Builds\XR\CoreEscapeXR.exe' -simulate
-   ```
-
-3. Кристалл стоит перед вами, гнездо находится правее и дальше. Удерживайте **Space** для правого контроллера и нажмите **G**, сохраняя обе клавиши нажатыми. Кристалл переместится к контроллеру.
-4. Продолжая держать **Space** и **G**, один раз нажмите **3**. Теперь **D** двигает руку вправо, **W** — вперёд, **Q/E** — вниз/вверх. Для начальной позиции удобно около секунды удерживать **W+D**, затем поправить положение короткими нажатиями. Если промахнулись, удерживайте захват и подведите кристалл к круглой площадке.
-5. У гнезда сначала отпустите **G**, затем **Space**. Кристалл защёлкнется, загорится зелёный индикатор, появится надпись **«Генератор активирован»** и прозвучит сигнал. **V** возвращает виртуальные устройства к исходной позе. **F10** закрывает отдельную XR-сборку.
+1. В Unity откройте `Assets/Scenes/VR_01.unity` и нажмите **Play** либо запустите `D:\CoreEscape\Builds\XR\CoreEscapeXR.exe -simulate`.
+2. Удерживайте Space для правого контроллера. Left Ctrl с мышью поворачивает его луч. Для выбора нажмите G. Для захвата удерживайте G.
+3. Наведитесь на свободный участок пола или на жёлтую площадку. Нажмите и отпустите G. Перемещение выполняется после отпускания.
+4. Выберите кнопки «ЦВЕТ» и «СОЗДАТЬ». Захватите куб с подставки слева. Для перемещения удерживаемого предмета нажмите 3 и используйте WASD и Q/E. Отпустите G.
+5. Возьмите исходный кристалл со стенда и подведите к сокету справа. После отпускания G проверьте надпись «Генератор активирован» и зелёный индикатор. V сбрасывает позу контроллеров, F10 закрывает отдельную сборку.
 
 ## 2. Окна Unity и управление камерой редактора
 
@@ -75,14 +70,14 @@
 
 | Абсолютный путь | Что лежит внутри |
 |---|---|
-| `D:\CoreEscape\Assets\Scenes` | `MainMenu.unity` — меню, `Gameplay.unity` — лаборатория, `Results.unity` — итоги, `NetworkDemo.unity` — сеть, `XRDemo.unity` — XR. |
+| `D:\CoreEscape\Assets\Scenes` | `MainMenu.unity` — меню, `Gameplay.unity` — лаборатория, `Results.unity` — итоги, `Multiplayer_01.unity` — сеть, `VR_01.unity` — XR. |
 | `D:\CoreEscape\Assets\Models` | `CrystalFacets.asset` — геометрия кристалла, `HazardTape.asset` — геометрия жёлто-чёрной ленты, `LaboratoryNavMesh.asset` — запечённая навигация. |
-| `D:\CoreEscape\Assets\Prefabs` | Восемь шаблонов. Система частиц лежит прямо в `CollectEffect.prefab`. |
+| `D:\CoreEscape\Assets\Prefabs` | Девять шаблонов. Система частиц лежит прямо в `CollectEffect.prefab`. |
 | `D:\CoreEscape\Assets\Materials` | `Wall.mat`, `Floor.mat`, `Metal.mat`, `Equipment.mat`, `Crystal.mat`, `Danger.mat`, `HazardYellow.mat`, `HazardCharcoal.mat` и другие материалы. |
 | `D:\CoreEscape\Assets\Scripts` | `Core` — ход попытки, `Player` — управление и здоровье, `Enemy` — робот, `Interactions` — кристаллы, дверь и выход, `UI` — HUD и меню. |
-| `D:\CoreEscape\Assets\Scripts\Network` | `NetworkDemo.cs` управляет сценой, `PeerConnection.cs` отправляет и принимает датаграммы UDP. |
-| `D:\CoreEscape\Assets\Scripts\XR` и `D:\CoreEscape\Assets\XR` | `XRDemo.cs`, действия управления `CoreEscape XR.inputactions`, параметры OpenXR и действия симулятора в `Simulator`. Компоненты XR Origin, контроллеров и сокета находятся на объектах сцены XRDemo. |
-| `D:\CoreEscape\Assets\Animations` | `Door.controller`, `DoorClosed.anim`, `DoorOpen.anim`. |
+| `D:\CoreEscape\Assets\Scripts\Network` | `NetworkPlayerController.cs` читает локальный ввод и передаёт состояние через Mirror, `MultiplayerPanel.cs` управляет возвратом в меню. |
+| `D:\CoreEscape\Assets\Scripts\XR` и `D:\CoreEscape\Assets\XR` | `XRDemo.cs`, действия управления `CoreEscape XR.inputactions`, параметры OpenXR и действия симулятора в `Simulator`. Компоненты XR Origin, контроллеров и сокета находятся на объектах сцены VR_01. |
+| `D:\CoreEscape\Assets\Animations` | `Door.controller`, `DoorClosed.anim`, `DoorOpen.anim` и `Guard.controller` с клипами Idle, Move и Attack. |
 | `D:\CoreEscape\Assets\Audio` | `Robot.wav`, `Hurt.wav`, `Door.wav`, `Collect.wav`, `Activation.wav`. |
 | `D:\CoreEscape\Assets\Editor` и `D:\CoreEscape\Assets\Tests` | Генерация ресурсов, сборки и проверки проекта в Unity. |
 | `D:\CoreEscape\Packages` и `D:\CoreEscape\ProjectSettings` | Пакеты и настройки редактора. Для открытия выбирайте каталог проекта целиком. |
@@ -106,28 +101,29 @@
 | **Оборудование** | В **Laboratory** выберите одну из двух строк **Instrumentation**. Раскройте **Cabinet**, **Countertop**, **Screen**, **ScreenGlow** и **Vent**. Ящики находятся под повторяющимся именем **Laboratory → StorageCrate**, детали ящика — **Case**, **Brace** и **Mark**. |
 | **Промышленная разметка** | Раскройте **Laboratory → IndustrialMarkings**. **ExitThreshold** — полоса на полу, **ExitJambLeft** и **ExitJambRight** — полосы по сторонам дверного проёма, **WestWorkbench** и **EastWorkbench** — у оборудования, **WestDividerCorner** — у угла. **LaneLeft** и **LaneRight** повторяются по проходу. Для чёрно-жёлтой ленты Inspector → **Mesh Renderer → Materials** покажет два материала. |
 | **Робот на сцене** | Выберите корневой **Enemy**. В Inspector видны **Capsule Collider**, **Nav Mesh Agent**, **Enemy AI** и **Audio Source**. Точки маршрута раскрываются под отдельным **PatrolPoints**. |
-| **Робот отдельно** | В **Project → Assets → Prefabs** дважды нажмите `Enemy.prefab`. В Prefab Mode выберите корень **Enemy**, нажмите **F** и обойдите его **Alt + ЛКМ**. **Body** — корпус, **Head** — голова, **Visor** — красная полоса. В **ShellDetails** находятся **WheelLeft**, **WheelRight**, **HubLeft**, **HubRight**, **Bumper**, **Armor**, **VisorFrame** и три объекта **Vent**. |
+| **Робот отдельно** | В **Project → Assets → Prefabs** дважды нажмите `Enemy.prefab`. В Prefab Mode выберите корень **Enemy**, нажмите **F** и обойдите его **Alt + ЛКМ**. **Body** — корпус, **Head** — голова, **Visor** — красная полоса. В **Visual → ShellDetails** находятся **WheelLeft**, **WheelRight**, **HubLeft**, **HubRight**, **Bumper**, **Armor**, **VisorFrame** и три объекта **Vent**. |
 | **Кристалл** | Дважды нажмите `D:\CoreEscape\Assets\Prefabs\Crystal.prefab`. Выберите корень. В **Mesh Filter → Mesh** указан `CrystalFacets`, в **Mesh Renderer → Materials** — `Crystal`. При входе в Play Mode на уровне появятся реальные экземпляры под **CrystalSpawner**. |
-| **Игрок** | Выберите корневой **Player**. У игрока от первого лица есть физическая капсула и камера **Player → Main Camera**. Включите **Gizmos** у Scene и раскройте **Capsule Collider** в Inspector, чтобы увидеть зелёную форму. Выберите камеру, чтобы увидеть её рамку и компоненты. |
+| **Игрок** | Выберите корневой **Player**. Откройте **Character Controller**, затем раскройте **Camera_FirstPerson**, **Camera_ThirdPerson** и **PlayerModel**. Включите Gizmos для просмотра формы капсулы. |
 | **Материалы** | Выберите **Laboratory → Floor** и раскройте **Mesh Renderer → Materials**. Нажмите на имя материала, чтобы подсветить его в Project, затем выберите подсвеченный ресурс. В Inspector материала видны шейдер и цвет **Albedo**. Для голубого кристалла выберите `D:\CoreEscape\Assets\Materials\Crystal.mat`. |
 | **Освещение** | В корне Gameplay выберите **OverheadLight**. В Inspector раскройте **Light** и посмотрите **Type → Directional**, цвет, интенсивность и тени. **OverheadLight** даёт общий свет сцены. **Laboratory → OverheadFixture** показывает модель светильника с материалом `LightStrip`. |
 
-Стены, пол, перегородки, корпус, голова, бампер, ящики и оборудование собраны из кубов с разными масштабами. Основание робота, колёса и ступицы сделаны из цилиндров. Детали робота сгруппированы под `Enemy` и `ShellDetails`, поэтому при перемещении корня сохраняются относительные позиции. Кристалл — собственный меш `CrystalFacets.asset` с треугольными гранями. Полосы промышленной ленты используют плоский меш `HazardTape.asset` с двумя материалами.
+Стены, пол, перегородки, корпус, голова, бампер, ящики и оборудование собраны из кубов с разными масштабами. Основание робота, колёса и ступицы сделаны из цилиндров. Детали робота сгруппированы под `Enemy/Visual` и `ShellDetails`, поэтому при перемещении корня сохраняются относительные позиции. Кристалл — собственный меш `CrystalFacets.asset` с треугольными гранями. Полосы промышленной ленты используют плоский меш `HazardTape.asset` с двумя материалами.
 
-## 5. Все восемь префабов
+## 5. Девять префабов
 
 Для **каждой строки** порядок просмотра один. В **Project → Assets → Prefabs** дважды нажмите файл из таблицы. В Hierarchy появится отдельный корень префаба. Нажмите на корень или деталь, наведите указатель на Scene и нажмите **F**. Для возвращения нажмите стрелку слева от имени префаба над Hierarchy. Для пробного дополнительного экземпляра выйдите из Prefab Mode и перетащите файл из Project в Hierarchy или Scene пробной сцены. Для эксперимента можно открыть **File → New Scene**, выбрать пустую сцену и закрыть её без сохранения. [Редактирование префабов в Unity](https://docs.unity3d.com/6000.6/Documentation/Manual/EditingInPrefabMode.html)
 
 | Файл | Компоненты и способ увидеть объект | Где используется и что будет с дополнительным экземпляром |
 |---|---|---|
-| `D:\CoreEscape\Assets\Prefabs\Player.prefab` | Корень — **Transform**, **Rigidbody**, **Capsule Collider**, **Health**, **Audio Source**, **Player Controller**. Дочерняя **Main Camera** — **Camera** и **Audio Listener**. При просмотре включите **Gizmos**, чтобы увидеть капсулу и рамку камеры. | **Gameplay → Player**. Для осмотра добавляйте в пробную сцену. В рабочем уровне камера и ссылки настроены на один экземпляр. |
+| `Assets/Prefabs/Player.prefab` | Character Controller, Health, Audio Source, Player Controller. Обе камеры и модель являются дочерними объектами. | Экземпляр Player в Gameplay. |
 | `D:\CoreEscape\Assets\Prefabs\Crystal.prefab` | **Transform**, **Mesh Filter**, **Mesh Renderer**, **Sphere Collider** с **Is Trigger**, **Crystal**. Голубой многогранник виден в Scene сразу. | Создаётся **Gameplay → CrystalSpawner** во время игры. Ручной экземпляр показывает модель и триггер. Сбор с начислением очков получает ссылку на игру при создании спавнером. |
 | `D:\CoreEscape\Assets\Prefabs\Enemy.prefab` | **Transform**, **Capsule Collider**, **Nav Mesh Agent**, **Enemy AI**, **Audio Source**. Раскройте **ShellDetails** и поверните вид вокруг модели. | **Gameplay → Enemy**. Робот на уровне привязан к **Player** и точкам **PatrolPoints**. Для просмотра модели подойдёт пробный экземпляр вне Play Mode. |
 | `D:\CoreEscape\Assets\Prefabs\Door.prefab` | На корне **Animator**, **Door Controller**, **Audio Source**. На **Slab** — **Mesh Filter**, **Mesh Renderer** и **Box Collider**. **Latch** — дочерняя деталь **Slab**. **Indicator** — отдельный объект на корне. | **Gameplay → Door**. Дополнительный экземпляр можно выделить и посмотреть **Slab**. Рабочую дверь уровня открывает **GameManager** через ссылку **Exit Door**. |
 | `D:\CoreEscape\Assets\Prefabs\Wall.prefab` | **Transform**, **Mesh Filter**, **Mesh Renderer**, **Box Collider**. В отдельном префабе это куб, в сцене размеры задают в Transform каждого экземпляра. | Стены и перегородки под **Gameplay → Laboratory**. Пробный куб можно растянуть через **Transform → Scale**. |
 | `D:\CoreEscape\Assets\Prefabs\CollectEffect.prefab` | **Transform**, **Particle System**, **Particle System Renderer**. Выберите корень и нажмите **Play** или **Restart** на панели эффекта в Scene для предпросмотра всплеска. | Эффект создаётся из `Crystal` при сборе и исчезает после проигрывания. В пробной сцене можно копировать его для просмотра настроек частиц. |
-| `D:\CoreEscape\Assets\Prefabs\RemotePlayer.prefab` | На корне есть **Transform**. Дочерние **Base**, **Body**, **Head**, **Visor**, **RearMarker** содержат геометрию и материалы. Голубой визор отличает удалённого робота. | **NetworkDemo → NetworkRoom → RemotePlayer**. Объект появляется при поступлении пакетов. Пробный экземпляр показывает модель. Скрипт **Network Demo** обновляет Transform экземпляра, назначенного в поле **Remote Player**. |
-| `D:\CoreEscape\Assets\Prefabs\XRCrystal.prefab` | **Transform**, **Mesh Filter**, **Mesh Renderer**, **Mesh Collider** с **Convex**, **Rigidbody**, **XR Grab Interactable**. Это уменьшенный многогранник для захвата. | Корневой **XRCrystal** в **XRDemo**. Можно перетащить в пробную сцену и посмотреть компоненты. Генератор проверяет конкретную ссылку **Required Crystal** в **XRDemo**. |
+| `Assets/Prefabs/NetworkPlayer.prefab` | NetworkIdentity, NetworkTransformUnreliable, Rigidbody, Capsule Collider, Network Player Controller. | Mirror создаёт экземпляр после подключения. |
+| `Assets/Prefabs/XRTestCube.prefab` | Box Collider, Rigidbody, XR Grab Interactable. | Создаётся кнопкой SpawnButton в VR_01. |
+| `D:\CoreEscape\Assets\Prefabs\XRCrystal.prefab` | **Transform**, **Mesh Filter**, **Mesh Renderer**, **Mesh Collider** с **Convex**, **Rigidbody**, **XR Grab Interactable**. Это уменьшенный многогранник для захвата. | Корневой **XRCrystal** в **VR_01**. Можно перетащить в пробную сцену и посмотреть компоненты. Генератор проверяет конкретную ссылку **Required Crystal** в **VR_01**. |
 
 ### Пробное создание префаба кристалла вручную
 
@@ -147,7 +143,7 @@
 | Скорость игрока | `D:\CoreEscape\Assets\Prefabs\Player.prefab` → корень **Player → Player Controller → Speed** | **5 м/с** |
 | Чувствительность мыши | Тот же корень → **Player Controller → Sensitivity** | **0,13** |
 | Максимальное здоровье | Тот же корень → **Health → Maximum Health** | **100 HP** |
-| Скорость робота | `D:\CoreEscape\Assets\Prefabs\Enemy.prefab` → корень **Enemy → Enemy AI → Speed** | **4,65 м/с**. При старте значение передаётся в **Nav Mesh Agent**. |
+| Скорость робота | `D:\CoreEscape\Assets\Prefabs\Enemy.prefab` → корень **Enemy → Enemy AI → Speed** | **3 м/с** на Walkable. Поле **Run Speed** задаёт **6 м/с** на run. |
 | Урон робота | Тот же корень → **Enemy AI → Damage** | **50 HP** за удар |
 | Радиус обнаружения | Тот же корень → **Enemy AI → Detection Radius** | **14 м** при прямой видимости |
 | Радиус атаки | Тот же корень → **Enemy AI → Attack Radius** | **1,65 м**. **Attack Interval** — **1 с**. |
@@ -162,11 +158,9 @@
 
 ### Физика, Transform и управление игроком
 
-1. Откройте `D:\CoreEscape\Assets\Scenes\Gameplay.unity` и выделите **Hierarchy → Player**. В **Inspector → Transform** видны Position, Rotation и Scale. Сравните с локальной позицией **Player → Main Camera**.
-2. На **Player** раскройте **Rigidbody**. Раскройте **Constraints**, чтобы показать замороженный поворот по X и Z. Затем откройте **Capsule Collider** и **Edit Collider**. В Scene видна форма, которая сталкивается с проходами и стенами.
-3. Выберите **Laboratory → WestDivider**. Откройте его **Box Collider**. В Play Mode подойдите к перегородке, некоторое время держите **W** и покажите, что она останавливает движение.
-4. На **Player → Player Controller** нажмите по полю **Script**, чтобы подсветить файл в Project. Двойной щелчок открывает `D:\CoreEscape\Assets\Scripts\Player\PlayerController.cs`. Найдите **Update** для чтения ввода и **FixedUpdate** для движения Rigidbody.
-5. Откройте `D:\CoreEscape\Assets\Scripts\Core\Actor.cs`, `D:\CoreEscape\Assets\Scripts\Enemy\EnemyAI.cs` и `D:\CoreEscape\Assets\Scripts\Player\Health.cs`. Покажите `PlayerController : Actor` и `EnemyAI : Actor`, общее свойство `Speed` и метод `Health.TakeDamage`.
+В Gameplay выберите **PhysicsSphere**. Rigidbody использует гравитацию, Sphere Collider опирается на физический пол. Для проверки запустите Play и наблюдайте падение в Scene.
+
+На **Player** Character Controller задаёт капсулу высотой 1,8 м и радиусом 0,34 м. `PlayerController` рассчитывает движение и вертикальную скорость. Space запускает прыжок с земли. T переключает GameObject камеры вместе с Audio Listener. Внешняя камера приближается при обнаружении стены сферическим лучом.
 
 ### Генерация и процедура вращения кристаллов
 
@@ -177,10 +171,7 @@
 
 ### NavMesh и поведение робота
 
-1. В Gameplay выберите **Laboratory**. В Inspector разверните **NavMesh Surface**. Покажите, что поверхность использует дочерние объекты и физические коллайдеры. Запечённые данные лежат в `D:\CoreEscape\Assets\Models\LaboratoryNavMesh.asset`. Для просмотра повторное запекание не требуется.
-2. Перейдите в Scene, включите **Gizmos**. Откройте меню **Overlays** окна Scene и включите **AI Navigation**. В появившемся оверлее раскройте **Surfaces** и отметьте **Show NavMesh**. Выберите **Laboratory**, если включено **Show Only Selected**. Для верхнего вида временно скройте потолок значком глаза. На полу будет видно цветное покрытие доступных участков.
-3. Выберите **Hierarchy → Enemy → Inspector → Nav Mesh Agent**. Посмотрите **Radius**, **Height**, **Stopping Distance** и **Speed**. В **Enemy AI** покажите **Detection Radius** и список патрульных точек. В Edit Mode агент может отображаться выключенным. При запуске `EnemyAI.Start` включает его после регистрации поверхности.
-4. В Game покажите, как робот меняет маршрут, когда игрок выходит на открытый участок, и как перегородка закрывает прямую видимость. Выберите позицию заранее. Для демонстрации поражения достаточно двух ударов.
+Выберите **Laboratory → RunZone**. У NavMesh Modifier Volume поле Area задано как `run`. У **Laboratory** находится NavMesh Surface, принимающая коллайдеры дочерних объектов. Включите **Show NavMesh** для просмотра обеих зон. У `EnemyAI` поле **Speed** задаёт 3 м/с, **Run Speed** — 6 м/с. Скрипт проверяет область в позиции агента через `NavMesh.SamplePosition` и меняет `agent.speed`.
 
 ### Canvas, HUD, меню и результаты
 
@@ -195,37 +186,39 @@
 1. Дважды нажмите `D:\CoreEscape\Assets\Prefabs\CollectEffect.prefab` и в Prefab Mode выберите **CollectEffect**. Разверните в Inspector **Particle System → Emission**, **Shape**, **Renderer**. В Scene используйте кнопки предпросмотра эффекта. При сборе в Gameplay эффект проигрывается однократно.
 2. Для ключевой анимации откройте Gameplay, выделите корневую **Door** и нажмите **Window → Animation → Animation**. В выпадающем списке клипов выберите **DoorOpen**. Раскройте дорожку **Slab → Position** и переместите указатель времени. Ромбики обозначают ключи, панель перемещается вверх. Кнопку красной записи оставьте выключенной. [Окно Animation в Unity](https://docs.unity3d.com/6000.6/Documentation/Manual/AnimationEditorGuide.html)
 3. Дважды нажмите `D:\CoreEscape\Assets\Animations\Door.controller` в Project. В **Animator** видно **Closed → Opening**. На вкладке **Parameters** виден булев **Open**. Нажмите на стрелку перехода и покажите условие **Open** в Inspector. Полный переход в игре запускается после сбора последнего кристалла.
-4. Откройте **Hierarchy → Enemy → Inspector → Audio Source**. В **Audio Resource / Audio Clip** назначен `Robot.wav`, звук объёмный и повторяется. У **Door → Audio Source** назначен `Door.wav`, а **Player → Main Camera → Audio Listener** принимает звуки сцены.
+4. Откройте **Hierarchy → Enemy → Inspector → Audio Source**. В **Audio Resource / Audio Clip** назначен `Robot.wav`, звук объёмный и повторяется. У **Door → Audio Source** назначен `Door.wav`. Звуки принимает Audio Listener активной камеры Player.
 5. Чтобы послушать звук без прохождения, выберите `.wav` в **Project → Assets → Audio** и нажмите **Play** в области предпросмотра Inspector. В Game дополнительно можно показать щелчок сбора, звук при получении урона и изменение общей громкости на паузе.
 
-### UDP и XR в редакторе
+### Компоненты обновлённых практических работ
 
-1. Откройте `D:\CoreEscape\Assets\Scenes\NetworkDemo.unity`. Выберите **Hierarchy → NetworkDemo** и раскройте одноимённый компонент. Покажите ссылки **Local Player**, **Remote Player**, **Address** и **Stats**. В **NetworkRoom** видны два объекта-робота. Для просмотра GUI раскройте **Canvas → NetworkPanel → Address**, **ConnectA**, **ConnectB** и **Stats**.
-2. Запустите обмен по шагам раздела 1. Затем откройте `D:\CoreEscape\Assets\Scripts\Network\PeerConnection.cs` и покажите **PeerPacket**, **Send** и **Poll**. `PeerPacket` хранит идентификатор игрока и сеанса, номер, XYZ и угол поворота. Коротко покажите `D:\CoreEscape\Assets\Scripts\Network\NetworkDemo.cs`, где принятые значения записываются в Transform удалённого робота.
-3. Откройте `D:\CoreEscape\Assets\Scenes\XRDemo.unity`. Выберите **Hierarchy → XR Origin**, покажите компонент **XR Origin** и ссылку на камеру, а также **Input Action Manager** и **Continuous Move Provider**. Раскройте **XR Origin → Camera Offset → Main Camera**, **Left Controller** и **Right Controller**.
-4. На одном из контроллеров покажите **Tracked Pose Driver** и **XR Ray Interactor**. У корневого **XRCrystal** в Inspector найдите **XR Grab Interactable** и физические компоненты. У **XRLab → Generator → CrystalSocket** раскройте **XR Socket Interactor**. Корневой **XR Interaction Manager** связывает участников взаимодействия.
-5. В **Project → Assets → XR** дважды нажмите `CoreEscape XR.inputactions`. В окне действий покажите карты **Head**, **Left** и **Right** и действия **Position**, **Rotation**, **Select**. Перейдите в Game, запустите сцену и продемонстрируйте захват и установку по разделу 1. Успех виден по надписи и зелёному индикатору в Game.
+| Сцена и путь в Hierarchy | Компонент, настройка и скрипт |
+|---|---|
+| Gameplay / Player | Character Controller, `PlayerController.cs`. Speed 5, Sprint Multiplier 1,5, Jump Height 1,15, Gravity 15. |
+| Gameplay / Player / Camera_FirstPerson, Camera_ThirdPerson | Camera и Audio Listener на каждой. `PlayerController.cs` активирует одну пару и проверяет стены по Camera Obstacles. |
+| Gameplay / Player / PlayerModel | Capsule и Sphere с материалами костюма и шлема, без физических коллайдеров. |
+| Gameplay / PhysicsSphere | Sphere Collider и Rigidbody, Use Gravity включён. |
+| Gameplay / Laboratory / RunZone | NavMesh Modifier Volume, Area = run, Size = 7 × 1,4 × 6. NavMesh Surface на Laboratory. |
+| Gameplay / Enemy / Visual | Animator, Guard.controller, Apply Root Motion выключен. Moving и Attack задаются в `EnemyAI.cs`. |
+| Gameplay / Enemy | Audio Source с Robot.wav, Spatial Blend 1, Max Distance 9. Audio Low Pass Filter меняет частоту по дистанции и преграде через `EnemyAI.cs`. |
+| Multiplayer_01 / NetworkManager | Network Manager, Network Manager HUD и Kcp Transport. Transport назначен, адрес 127.0.0.1, порт 7777, Round Robin, Player Prefab = NetworkPlayer. |
+| Multiplayer_01 / SpawnPoints / SpawnPoint_01, 02, 03 | Network Start Position на каждой точке. |
+| NetworkPlayer.prefab / NetworkPlayer | NetworkIdentity, NetworkTransformUnreliable, Sync Direction = Client To Server. Rigidbody, Capsule Collider и `NetworkPlayerController.cs`. |
+| NetworkPlayer.prefab / NetworkPlayer / PlayerCamera | Camera и Audio Listener включаются в OnStartLocalPlayer. |
+| VR_01 / XR Origin | Locomotion Mediator и Teleportation Provider, связанный с медиатором. XR Body Transformer связан с XR Origin. |
+| VR_01 / XRLab / TeleportationFloor | Box Collider и Teleportation Area, Teleport Trigger = On Select Exited. |
+| VR_01 / XRLab / TeleportPoints / TeleportPoint_01, 02, 03 / Plate | Collider и Teleportation Anchor. Teleport Anchor Transform указывает на родительскую точку. |
+| VR_01 / XRCrystal | Convex Mesh Collider, Rigidbody и XR Grab Interactable. Сокет расположен в XRLab / Generator / CrystalSocket. |
+| VR_01 / XRLab / ControlStation / ColorButton | Box Collider, XR Simple Interactable, `XRColorButton.cs`. Select Entered вызывает ChangeColor. |
+| VR_01 / XRLab / ControlStation / SpawnButton | Box Collider и XR Simple Interactable. Select Entered вызывает SpawnObject у `XRSimpleSpawner.cs` на SimpleSpawner. |
+| VR_01 / XRLab / ControlStation / SimpleSpawner | Spawn Prefab = XRTestCube с XR Grab Interactable. Spawn Point = XRLab / SpawnPoint. |
 
-## 8. Сценарий защиты на 13 минут
+## 8. Сценарий защиты
 
-До начала откройте Unity на **Gameplay**, подготовьте два окна Desktop для UDP и оставьте XR-сборку доступной. Сочетания **Alt+Tab** переносят между уже открытыми окнами. Подготовленные вкладки Animator и Project сокращают переключения.
-
-| Время | Что открыть и показать | Что сказать и какие пункты закрывает |
-|---|---|---|
-| 0:00–0:45 | Откройте `D:\CoreEscape\Builds\Desktop\CoreEscape.exe`, покажите главное меню. | «CORE ESCAPE — персональный проект. Цель — собрать пять кристаллов и покинуть лабораторию». **1.1 — выбор проекта**, **3.1 — интерактивный UI**. |
-| 0:45–2:30 | Нажмите **Играть**, подойдите к кристаллу, покажите счётчик и паузу. Попробуйте дойти до выхода. Если времени мало, завершите попытку двумя ударами робота и покажите экран итога. | «HUD показывает счёт и HP. В Results отображаются значения завершённой попытки». **3.2 — визуальные показатели**, **3.3 — сцены и передача данных**, **4.1 — частицы при сборе**. |
-| 2:30–3:35 | Переключитесь в Unity. В Gameplay включите вид сверху, раскройте **Laboratory → IndustrialMarkings** и выберите **ExitThreshold**. | «Препятствия и детали собраны из примитивов. Их размеры и взаимное расположение можно посмотреть через Transform». **2.1 — Transform, Rigidbody и Collider**, первая часть. |
-| 3:35–4:35 | Откройте `Enemy.prefab`, раскройте **ShellDetails**. Покажите **Enemy AI** со скоростью 4,65, обнаружением 14 и уроном 50. | «Параметры персонажа видны в Inspector. Робот строит маршрут, а прямую видимость проверяет через препятствия». **2.3 — переменные и NPC**, первая часть. |
-| 4:35–5:45 | Откройте `Crystal.prefab`, затем Gameplay → **SpawnPoints** и **CrystalSpawner**. Покажите **Instantiate** в `CrystalSpawner.cs`. | «Есть десять точек. Спавнер случайно выбирает уникальные позиции и создаёт пять кристаллов из префаба». **1.4 — генерация объектов**, **1.2 — C#-скрипты**. |
-| 5:45–7:10 | Выберите **Player**, покажите Rigidbody, Capsule Collider и **Player Controller**. Откройте `Actor.cs` и `Health.cs`. | «Считываю ввод в Update, перемещаю тело в FixedUpdate. Игрок и робот наследуют Actor, здоровье меняется через TakeDamage». **2.1 — Transform, Rigidbody и Collider**, **2.2 — собственный контроллер**, **1.3 — ООП**. |
-| 7:10–8:10 | Выберите **Laboratory**, включите **AI Navigation → Surfaces → Show NavMesh**. Выберите **Enemy → Nav Mesh Agent**. | «Цветное покрытие — проходимые области. Агент получает цель от EnemyAI и обходит препятствия». **2.3 — навигация и NPC**. |
-| 8:10–9:45 | В Animator покажите **Closed → Opening**, в Animation — ключи **Slab**. Откройте `CollectEffect.prefab`, затем **Enemy → Audio Source**. | «Кристалл вращается из Update, дверь движется по ключам. Эффект создаётся отдельно, а громкость регулируется в меню и паузе». **4.1 — Particle System**, **4.2 — процедурная и ключевая анимация, Animator**, **4.3 — звук и регулировка**. |
-| 9:45–11:15 | В двух Desktop-окнах выберите роли A и B. Покажите движение, счётчики и координаты. В `PeerConnection.cs` покажите `PeerPacket`. | «На одном ПК клиенты обмениваются напрямую по UDP. В пакете есть ID, номер и положение, по нему обновляется удалённый объект». **5.1 — PTP**, **5.2 — PTS**, в рабочей трактовке проекта. |
-| 11:15–13:00 | В Unity откройте **XRDemo**, укажите **XR Origin**, правый контроллер и **CrystalSocket**. Запустите сцену и установите кристалл с помощью симулятора. | «Лучи и захват работают через XR Interaction Toolkit. Сокет подтверждает установку светом, текстом и звуком. Есть отдельная Windows XR-сборка». **5.3 — XR-сборка и адаптация контроллеров**. |
-
-Пункты в таблице соответствуют всем **16 требованиям** оригинального плана. Проект демонстрирует PTP и PTS как прямой обмен двух клиентов и обработку пользовательского пакета. Официальной расшифровки этих сокращений в плане нет. Для демонстрации использованы отдельные сцены в одном проекте. Проверка с физической гарнитурой остаётся открытой. [PDF методички](docs/План%20работ.pdf) · [Таблица требований](REQUIREMENTS.md) · [Теория и вопросы для защиты](STUDY.md)
+Откройте [шпаргалку по защите](DEFENSE.md). Практические упражнения для повторения находятся в [STUDY.md](STUDY.md#повторение-новых-требований).
 
 ## 9. Скриншоты редактора
+
+Кадры в `docs/screenshots` относятся к первоначальной версии лаборатории. Новые компоненты и результаты собраны в `Reports/Screenshots` по номерам работ.
 
 Это снимки реального Unity Editor с открытым проектом. Файлы находятся в `D:\CoreEscape\docs\screenshots`.
 

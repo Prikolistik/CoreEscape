@@ -47,7 +47,7 @@ namespace CoreEscape
             {
                 foreach (var text in room.GetComponentsInChildren<Text>())
                     if (text.transform.parent.name == "Label")
-                        text.fontSize = 14;
+                        FormatXrLabel(text);
                 return;
             }
 
@@ -119,7 +119,13 @@ namespace CoreEscape
         private static void XrLabel(Transform parent, string message, Vector3 position, float width)
         {
             var panel = WorldCanvas(parent, "Label", position, width, 0.19f);
-            Label(panel, "Text", message, Vector2.zero, panel.sizeDelta, 14, Ink);
+            FormatXrLabel(Label(panel, "Text", message, Vector2.zero, panel.sizeDelta, 14, Ink));
+        }
+
+        private static void FormatXrLabel(Text text)
+        {
+            text.fontSize = 14;
+            text.horizontalOverflow = HorizontalWrapMode.Overflow;
         }
 
         private static GameObject MakeXrSpawnPrefab()

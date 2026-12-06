@@ -1,28 +1,27 @@
-# Соответствие учебному плану
+# Соответствие методичкам CORE ESCAPE
 
-Первичный источник — [PDF преподавателя](docs/План%20работ.pdf). В таблице приведены все 16 пунктов пяти практических работ.
+[Исходный план](docs/План%20работ.pdf) задаёт общие темы. Подробные указания преподавателя уточняют состав ПР №2, №4 и №5. ПР №1 и №3 зачтены.
 
-| № | Формулировка плана | Сцена и реализация | Скрипт, компонент и ресурс | Демонстрация и проверка |
-|---|---|---|---|---|
-| 1.1 | Выбор персонального проекта | MainMenu, Gameplay и Results. CORE ESCAPE — эвакуация из лаборатории. | `MenuUI`, `GameManager`, `Assets/Scenes/MainMenu.unity`. | Запустить Desktop или открыть MainMenu. Загрузка, основная попытка и результаты проверены в Play Mode. |
-| 1.2 | Применение C# скриптов в Unity | Gameplay. Класс управления игроком и компоненты отдельных механик. | `PlayerController` на `Assets/Prefabs/Player.prefab`, `Assets/Scripts/Player/PlayerController.cs`. | Открыть Player в Inspector и перейти к скрипту. Сборка C# редактором и Windows Player выполнена. |
-| 1.3 | Использование принципов ООП | Gameplay. Игрок и робот наследуют Actor, здоровье изменяется через Health. | `Actor`, `PlayerController`, `EnemyAI`, `Health` в `Assets/Scripts`. | Сравнить объявление классов и показать снижение HP при контакте. Получение урона проверено. |
-| 1.4 | Генерация объектов | Gameplay. Пять экземпляров Crystal из десяти уникальных точек. | `CrystalSpawner`, `GameManager`, `Assets/Prefabs/Crystal.prefab`. | Войти в Play Mode и раскрыть CrystalSpawner. Число и уникальность экземпляров проверены. |
-| 2.1 | Использование систем: Transform; Rigidbody и Collider | Gameplay. Физическое тело игрока, капсула и стены, триггеры кристаллов. | `PlayerController`, `Crystal`, Rigidbody, Capsule Collider, `Assets/Prefabs/Player.prefab` и `Wall.prefab`. | Идти к стене, затем войти в триггер кристалла. Столкновение и сбор по триггеру проверены. |
-| 2.2 | Создание пользовательского контроллера | Gameplay. Собственные WASD и обзор мышью, разделение кадрового ввода и физики. | `PlayerController`, Camera, Rigidbody, `Assets/Prefabs/Player.prefab`. | Ходить по уровню клавишами WASD и поворачивать камеру. Перемещение и поворот по двум осям проверены синтетическим вводом. |
-| 2.3 | Работа с переменными персонажа; Создание навигационной системы и объекта противника или NPC | Gameplay. Игрок начинает со 100 HP. Робот патрулирует, преследует со скоростью 4,65 м/с, обнаруживает игрока при прямой видимости до 14 м и наносит 50 HP за удар. | `Health`, `EnemyAI`, NavMeshAgent в `Assets/Prefabs/Enemy.prefab`, NavMeshSurface у Laboratory, `Assets/Models/LaboratoryNavMesh.asset`. | Выделить робота и показать параметры. Проверены преследование, доступность десяти точек, два удара до поражения и блокировка урона перегородкой. |
-| 3.1 | Создание интерактивного пользовательского интерфейса: окна, меню, UI | MainMenu и Gameplay. Кнопки запуска и паузы, настройки звука. | `MenuUI`, `GameUI`, Canvas, EventSystem, Button, Slider, `Assets/Scenes/MainMenu.unity`. | Открыть настройки и паузу, изменить громкость. Кнопки, Esc, продолжение и числовое значение громкости проверены. |
-| 3.2 | Создание интерактивного визуального интерфейса: бары, показатели, GUI и HUD | Gameplay. Шкала HP, количество кристаллов и цель. | `GameUI`, Canvas/HUD, Image и Text в `Assets/Scenes/Gameplay.unity`. | Получить урон и собрать кристалл. Изменения числовых показателей и поддержка кириллицы проверены. |
-| 3.3 | Настройка, добавление и смена сцены. Передача данных между сценами | Gameplay и Results. Передача итога, счёта, здоровья и времени. | `SceneFlow`, `GameManager`, `GameSession`, `MenuUI`, `Assets/Scenes/Results.unity`. | Дойти до победы или поражения и перезапустить попытку. Оба исхода и сброс сохранённого состояния проверены. |
-| 4.1 | Создание и использование системы частиц | Gameplay. Вспышка из отдельных голубых частиц при сборе. | `Crystal`, Particle System, `Assets/Prefabs/CollectEffect.prefab`. | Собрать кристалл. Появление и воспроизведение нового экземпляра проверены. |
-| 4.2 | Процедурная и ключевая анимация, система Аниматор | Gameplay. Покачивание и вращение кристалла, ключевой подъём двери. | `Crystal`, `DoorController`, Animator, `Assets/Animations/DoorOpen.anim`, `Door.controller`. | Открыть клип и наблюдать запуск по пятому кристаллу. Вращение, подъём коллайдера двери и смена индикатора проверены. |
-| 4.3 | Добавление и динамическая настройка пользовательского звука | Gameplay, XRDemo и MainMenu. Авторские WAV, 3D-мотор, громкость на меню и паузе. | `Health`, `Crystal`, `DoorController`, `GameUI`, `MenuUI`, `XRDemo`, AudioSource и AudioListener, `Assets/Audio`. | Менять громкость в настройках и сравнить мотор вблизи и издалека. Обработчик громкости проверен программно. |
-| 5.1 | Создание PTP соединение между клиентами (интеграция внешних систем) | NetworkDemo. Прямой обмен UDP между A и B. | `PeerConnection`, `NetworkDemo`, UdpClient, `Assets/Scenes/NetworkDemo.unity`. | Запустить две копии, выбрать порты 7777 и 7778. Двусторонний loopback, тайм-аут, остановка и новый сеанс проверены. |
-| 5.2 | Получение и обработка пользовательского пакета данных PTS (на основе встроенных решений) | NetworkDemo. JSON с ID, номером, позицией и углом. | `PeerPacket`, `PeerConnection`, JsonUtility, Transform у `Assets/Prefabs/RemotePlayer.prefab`. | Посмотреть координаты и угол удалённого робота. Проверены обновление позиции и отбрасывание повреждённых, старых и выходящих за границы пакетов. |
-| 5.3 | XR сборка проекта (применение и адаптация VR, MR или AR контроллеров) | XRDemo. OpenXR для Windows x64, XR Origin и официальная симуляция устройств. | `XRDemo`, XR Ray Interactor, XR Grab Interactable, XR Socket Interactor, `Assets/Prefabs/XRCrystal.prefab`, `Assets/XR/CoreEscape XR.inputactions`. | Открыть XR-сборку или XRDemo, захватить кристалл и поставить в гнездо. Запуск сборки и полный сценарий симуляции в Play Mode проверены. |
+| Работа и пункт | Реализация | Как показать |
+|---|---|---|
+| 1.1 Выбор проекта | CORE ESCAPE, эвакуация из лаборатории через шлюз. | Открыть MainMenu и Gameplay. |
+| 1.2 C# в Unity | Компоненты GameManager, PlayerController, EnemyAI и скрипты взаимодействий. | Перейти из Inspector к скрипту Player. |
+| 1.3 ООП | PlayerController и EnemyAI наследуют Actor. Health изменяет здоровье через TakeDamage. | Сравнить классы и показать шкалу здоровья. |
+| 1.4 Генерация | CrystalSpawner выбирает пять разных точек из десяти. | В Play Mode раскрыть CrystalSpawner. |
+| 2.1 Transform, Rigidbody, Collider | PhysicsSphere падает на пол и останавливается на коллайдере. | Выделить сферу и запустить Play. |
+| 2.2 Контроллер | Character Controller, WASD и мышь, Space с проверкой isGrounded, Left Shift, две камеры с T, простая модель и защита камеры SphereCast. | Показать оба вида и движение у стены. |
+| 2.3 NPC и NavMesh | Laboratory содержит NavMesh Surface, а RunZone — NavMesh Modifier Volume. EnemyAI использует SamplePosition и GetAreaFromName, задаёт скорости 3 и 6 м/с. | Перейти границу зоны, сравнить Speed агента. |
+| 3.1 Меню и пауза | MenuUI, GameUI, Canvas, EventSystem, Button и Slider. | Открыть настройки, нажать Esc и продолжить. |
+| 3.2 HUD | Gameplay/Canvas/HUD показывает HP и число кристаллов. | Собрать кристалл и получить удар. |
+| 3.3 Переходы | GameSession передаёт результат в Results, новая попытка сбрасывает состояние. | Выйти через шлюз, запустить повтор и вернуться в меню. |
+| 4.1 Частицы | Crystal создаёт CollectEffect с настроенной Particle System при сборе. | Собрать кристалл. |
+| 4.2 Минимум три анимации | Guard.controller содержит Idle, Move и Attack. EnemyAI обновляет Moving и Attack. Кристалл вращается процедурно, дверь открывается по ключам. | Показать Animator у Enemy/Visual, окно Animation и открытие выхода. |
+| 4.3 Три звука и динамический эффект | WAV Collect, Door, Hurt и Robot. Мотор пространственный и зацикленный. EnemyAI меняет частоту Audio Low Pass Filter. | Сравнить звук рядом с роботом и за стеной, проверить основные игровые действия. |
+| 5.1 Mirror и KCP | Multiplayer_01/NetworkManager содержит NetworkManager, NetworkManagerHUD и KcpTransport. Префаб NetworkPlayer имеет NetworkIdentity, NetworkTransformUnreliable, Rigidbody и Collider. Есть три NetworkStartPosition. | Запустить Host и Client, по очереди передвинуть двух роботов. |
+| 5.2 PTS | NetworkPlayerController принимает локальный ввод через isLocalPlayer. Command передаёт состояние движения, бега, земли и вертикальной скорости. Сервер распространяет их через SyncVar. | Прыгнуть и пробежать в обоих окнах, сверить положение в соседнем процессе. |
+| 5.3 XR | VR_01, OpenXR, XR Origin, XR Interaction Manager, XR Device Simulator и отдельная Windows-сборка. | Запустить XR с параметром -simulate. |
+| 5.3.1 Телепортация | У XR Origin есть Locomotion Mediator и Teleportation Provider. Пол и три точки используют Teleportation Area и Anchor. | Выбрать участок пола и площадку, отпустить G. |
+| 5.3.2 Захват | XRCrystal и XRTestCube используют XR Grab Interactable, Rigidbody и Collider. | Захватить и отпустить оба объекта. |
+| 5.3.3 Цвет и спавн | XR Simple Interactable вызывает XRColorButton.ChangeColor и XRSimpleSpawner.SpawnObject через Select Entered. | Выбрать обе кнопки и взять созданный куб. |
 
-## Уточнения к работе 5
-
-- В PDF аббревиатуры PTP и PTS оставлены без расшифровки. В проекте PTP трактуется как прямой обмен двух клиентов, PTS — как пользовательский сериализованный пакет. Это рабочая трактовка проекта.
-- Сеть и XR реализованы как отдельные сцены в общем Unity-проекте. Допустимость этого разделения преподавателем пока не подтверждена.
-- PC VR рассчитан на Windows с настроенным OpenXR runtime. Проверка на физическом VR-устройстве не проводилась.
+PTS используется в значении пакета состояния из подробной методички ПР №5. Сетевой обмен идёт через Host/Client. Дополнительные параметры и пути объектов приведены в [GUIDE.md](GUIDE.md#компоненты-обновлённых-практических-работ), сценарий защиты — в [DEFENSE.md](DEFENSE.md).
